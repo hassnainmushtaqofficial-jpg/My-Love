@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="description" content="A special birthday surprise for Mikuu, from Hassnain with love ❤️"/>
+  <meta property="og:title" content="Happy Birthday Mikuu ❤️"/>
+  <meta property="og:description" content="A magical birthday surprise crafted with love"/>
+  <title>Happy Birthday Mikuu ❤️ — From Hassnain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Dancing+Script:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════ MUSIC PLAYER ═══════════════════ -->
+<div id="music-player" class="music-player hidden">
+  <button id="music-btn" class="music-btn" title="Play/Pause Music">
+    <span class="music-icon">♪</span>
+  </button>
+  <div class="music-info">
+    <span class="music-title">Birthday Song ♡</span>
+    <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5"/>
+  </div>
+</div>
+
+<!-- ═══════════════════ LOADING SCREEN ═══════════════════ -->
+<div id="loading-screen" class="loading-screen">
+  <div class="loading-stars"></div>
+  <div class="loading-content">
+    <div class="loading-rose">🌹</div>
+    <h1 class="loading-title">A Special Surprise</h1>
+    <h2 class="loading-subtitle">For <span class="name-glow">Mikuu</span> ❤️</h2>
+    <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+    <p class="loading-hint">Preparing magic…</p>
+  </div>
+</div>
+
+<!-- ═══════════════════ FLOATING HEARTS GLOBAL ═══════════════════ -->
+<div id="hearts-container" class="hearts-container"></div>
+<div id="particles-container" class="particles-container"></div>
+<canvas id="fireworks-canvas" class="fireworks-canvas"></canvas>
+
+<!-- ═══════════════════ CLICK HEARTS ═══════════════════ -->
+<div id="click-hearts" class="click-hearts-container"></div>
+
+<!-- ═══════════════════ COMPLIMENTS TOAST ═══════════════════ -->
+<div id="compliment-toast" class="compliment-toast"></div>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 1 — LANDING
+════════════════════════════════════════════════════════ -->
+<section class="page active" id="page-1">
+  <div class="page-bg page-1-bg"></div>
+  <div class="sparkles-overlay" id="sparkles-1"></div>
+
+  <div class="landing-content">
+    <div class="crown-icon animate-float">👑</div>
+    <p class="landing-pre">Something special awaits you…</p>
+    <h1 class="landing-title">
+      <span class="line1">Happy</span>
+      <span class="line2">Birthday</span>
+      <span class="line3 name-shimmer">Mikuu</span>
+    </h1>
+    <p class="landing-sub">A magical world crafted just for you 🌹</p>
+    <button class="btn-primary pulse-btn" onclick="goToPage(2)">
+      Open Your Surprise 🎁
+    </button>
+    <p class="landing-hint">↓ Tap to begin the journey ↓</p>
+  </div>
+
+  <!-- Navigation dots -->
+  <div class="page-nav-dots" id="nav-dots"></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 2 — BIRTHDAY ANNOUNCEMENT
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-2">
+  <div class="page-bg page-2-bg"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <div class="birthday-content">
+    <div class="birthday-badge">🎂 Today Is Your Day 🎂</div>
+    <h1 class="birthday-main">
+      <span class="hb-h">H</span><span class="hb-a">a</span><span class="hb-p1">p</span><span class="hb-p2">p</span><span class="hb-y">y</span>
+    </h1>
+    <h1 class="birthday-main-2">Birthday</h1>
+    <h2 class="birthday-name">Malaika ❤️</h2>
+    <p class="birthday-nick">My Sweet <span class="rose-text">Mikuu</span> 🌹</p>
+    <div class="balloons-row">
+      <span class="balloon b1">🎈</span>
+      <span class="balloon b2">🎈</span>
+      <span class="balloon b3">🎈</span>
+      <span class="balloon b4">🎈</span>
+      <span class="balloon b5">🎈</span>
+    </div>
+    <button class="btn-primary" onclick="goToPage(3)">Next Surprise →</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 3 — LOVE LETTER
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-3">
+  <div class="page-bg page-3-bg"></div>
+
+  <div class="letter-scene">
+    <div class="letter-envelope" id="letter-envelope">
+      <div class="envelope-body">
+        <div class="envelope-flap" id="envelope-flap"></div>
+        <div class="envelope-front">
+          <p class="envelope-to">To: <em>Mikuu</em> 💌</p>
+          <p class="envelope-from">From: Hassnain</p>
+          <button class="btn-open-letter" id="open-letter-btn" onclick="openLetter()">Open Letter 💌</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="letter-paper" id="letter-paper">
+      <div class="letter-inner">
+        <div class="letter-header">
+          <span class="letter-rose">🌹</span>
+          <h3>My Dearest Malaika,</h3>
+          <span class="letter-rose">🌹</span>
+        </div>
+        <p id="typewriter-text" class="typewriter-text"></p>
+        <div class="letter-signature">
+          <p>Forever yours,</p>
+          <p class="sig-name">Hassnain 💕</p>
+        </div>
+        <button class="btn-primary letter-next-btn" onclick="goToPage(4)">Next Surprise →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 4 — MEMORY GALLERY
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-4">
+  <div class="page-bg page-4-bg"></div>
+
+  <div class="gallery-scene">
+    <h2 class="section-title">Our Memories 📸</h2>
+    <p class="section-sub">Every moment with you is a treasure</p>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Gallery items injected by JS -->
+    </div>
+
+    <button class="btn-primary gallery-next" onclick="goToPage(5)">Next Surprise →</button>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Memory"/>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 5 — REASONS YOU'RE SPECIAL
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-5">
+  <div class="page-bg page-5-bg"></div>
+
+  <div class="reasons-scene">
+    <h2 class="section-title">Why You're Special ✨</h2>
+    <p class="section-sub">10 reasons Mikuu is irreplaceable</p>
+
+    <div class="reasons-grid" id="reasons-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <button class="btn-primary reasons-next" onclick="goToPage(6)" id="reasons-next-btn" style="opacity:0;pointer-events:none">Next Surprise →</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 6 — SURPRISE GIFT BOX
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-6">
+  <div class="page-bg page-6-bg"></div>
+
+  <div class="gift-scene">
+    <h2 class="section-title">Your Surprise Gift 🎁</h2>
+    <p class="section-sub">Tap the box to unwrap it!</p>
+
+    <div class="gift-box-wrap" id="gift-box-wrap">
+      <div class="gift-box" id="gift-box" onclick="openGift()">
+        <div class="gift-lid" id="gift-lid">
+          <div class="gift-ribbon-h"></div>
+        </div>
+        <div class="gift-body">
+          <div class="gift-ribbon-v"></div>
+          <div class="gift-ribbon-h2"></div>
+        </div>
+        <p class="gift-tap-hint">Tap me! 🎁</p>
+      </div>
+      <div class="gift-opened-msg hidden" id="gift-opened-msg">
+        <div class="gift-emoji-burst" id="gift-burst"></div>
+        <h3>You opened it! 🎉</h3>
+        <p>The real gift is having you in this world, Mikuu.<br>You are <em>my</em> treasure. 💕</p>
+        <p class="secret-msg">🌟 <em>Secret: Hassnain thinks your eyes are galaxies.</em> 🌟</p>
+      </div>
+    </div>
+
+    <button class="btn-primary gift-next" onclick="goToPage(7)" id="gift-next-btn" style="opacity:0;pointer-events:none">Next Surprise →</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 7 — FIREWORKS CELEBRATION
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-7">
+  <div class="page-bg page-7-bg"></div>
+
+  <div class="fireworks-scene">
+    <h2 class="fw-title">🎆 Celebrate! 🎆</h2>
+    <p class="fw-sub">The sky lights up for you tonight, Mikuu</p>
+
+    <div class="music-visualizer" id="music-visualizer">
+      <!-- Bars injected by JS -->
+    </div>
+
+    <div class="fw-balloons" id="fw-balloons"></div>
+
+    <div class="fw-message">
+      <p>Tonight every star shines for <strong>Malaika</strong> 🌟</p>
+      <p>May this year bring you endless joy 🎇</p>
+    </div>
+
+    <button class="btn-primary" onclick="goToPage(8)">The Final Message →</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     PAGE 8 — FINAL ROMANTIC ENDING
+════════════════════════════════════════════════════════ -->
+<section class="page" id="page-8">
+  <div class="page-bg page-8-bg"></div>
+  <div class="final-stars" id="final-stars"></div>
+
+  <div class="final-scene">
+    <div class="final-rose-big">🌹</div>
+    <h1 class="final-title">Happy Birthday</h1>
+    <h1 class="final-name-big">Mikuu</h1>
+    <div class="final-heart-row">❤️</div>
+
+    <p class="final-msg">
+      Thank you for existing.<br/>
+      Thank you for your beautiful eyes that hold entire universes.<br/>
+      Thank you for your hands that feel like home.<br/>
+      Thank you for your voice that is music itself.<br/>
+      Thank you for your heart — pure, warm, and rare.<br/>
+      Thank you for your thoughts that make the world richer.<br/>
+      <br/>
+      You are not just a birthday girl today —<br/>
+      you are the reason someone smiles every single day. 🌹
+    </p>
+
+    <div class="final-sig">
+      <p>With all my love,</p>
+      <p class="final-sig-name">Hassnain 💕</p>
+    </div>
+
+    <div class="final-easter">
+      <p class="easter-hint">( 🌟 Secret: Click the rose above 🌟 )</p>
+    </div>
+
+    <button class="btn-secondary" onclick="goToPage(1)">↺ Start Again 🌹</button>
+  </div>
+</section>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script src="script.js"></script>
+</body>
+</html>
